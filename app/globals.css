@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  /* Coinbase Color Palette */
+  --background: 0 0% 100%; /* #ffffff */
+  --foreground: 220 13% 5%; /* #0a0b0d */
+
+  --card: 0 0% 100%;
+  --card-foreground: 220 13% 5%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 13% 5%;
+
+  --primary: 221 100% 50%; /* #0052ff - Coinbase Blue */
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 220 13% 91%;
+  --secondary-foreground: 220 13% 5%;
+
+  --muted: 220 13% 95%;
+  --muted-foreground: 220 13% 40%;
+
+  --accent: 221 100% 50%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 220 13% 91%;
+  --input: 220 13% 91%;
+  --ring: 221 100% 50%;
+
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  /* Coinbase Color Palette for Tailwind v4 */
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}

@@ -1,0 +1,19 @@
+import { Navigation } from "@/components/Navigation";
+import { Hero } from "@/components/Hero";
+import { Features } from "@/components/Features";
+import { ValueProposition } from "@/components/ValueProposition";
+import { FAQ } from "@/components/FAQ";
+import { Footer } from "@/components/Footer";
+
+export default function Home() {
+  return (
+    <main className="min-h-screen bg-white">
+      <Navigation />
+      <Hero />
+      <Features />
+      <ValueProposition />
+      <FAQ />
+      <Footer />
+    </main>
+  );
+}
