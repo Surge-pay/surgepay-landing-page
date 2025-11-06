@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+html {
+  scroll-behavior: smooth;
+}
+
 :root {
   /* Coinbase Color Palette */
   --background: 0 0% 100%; /* #ffffff */

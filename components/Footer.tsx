@@ -1,7 +1,23 @@
 "use client";
 
-import { Circle } from "lucide-react";
-import Link from "next/link";
+import { Logo } from "./logo";
+
+function handleSmoothScroll(e: React.MouseEvent<HTMLAnchorElement>) {
+  e.preventDefault();
+  const href = e.currentTarget.getAttribute("href");
+  if (!href || !href.startsWith("#")) return;
+  const targetId = href.slice(1);
+  const element = document.getElementById(targetId);
+  if (element) {
+    const offset = 100;
+    const elementPosition = element.getBoundingClientRect().top;
+    const offsetPosition = elementPosition + window.pageYOffset - offset;
+    window.scrollTo({
+      top: offsetPosition,
+      behavior: "smooth",
+    });
+  }
+}
 
 export function Footer() {
   return (
@@ -10,24 +26,20 @@ export function Footer() {
         {/* Top Section - Logo and Links */}
         <div className="flex items-center justify-between pb-8">
           {/* Logo */}
-          <Link
-            href="/"
-            className="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-900 transition-colors hover:opacity-90"
-            aria-label="Go to home"
-          >
-            <Circle className="h-6 w-6 fill-white text-white" />
-          </Link>
+          <Logo className="w-8 h-8" />
 
           {/* Links */}
           <div className="flex items-center space-x-12">
             <a
               href="#terms"
+              onClick={handleSmoothScroll}
               className="text-sm font-bold text-gray-900 hover:text-gray-700"
             >
               Terms of Service
             </a>
             <a
               href="#privacy"
+              onClick={handleSmoothScroll}
               className="text-sm font-bold text-gray-900 hover:text-gray-700"
             >
               Privacy Policy

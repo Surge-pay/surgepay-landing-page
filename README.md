@@ -46,6 +46,13 @@ To set up Google Analytics:
 
 **Note**: Google Analytics is optional. If you don't provide `NEXT_PUBLIC_GA_ID`, the analytics component won't be loaded.
 
+### Site URL Configuration
+
+The `NEXT_PUBLIC_SITE_URL` is used for SEO metadata (Open Graph, Twitter Cards, etc.).
+
+- **Default**: `https://www.surgepay.xyz` (if not provided)
+- **When to set**: Only needed if your production URL differs from the default
+
 Then, run the development server:
 
 ```bash
