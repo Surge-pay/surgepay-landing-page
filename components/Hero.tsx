@@ -1,14 +1,47 @@
 "use client";
 
 import { useState } from "react";
+import axios, { AxiosError } from "axios";
+import { toast } from "sonner";
+
+type SubscribeResponse = {
+  message?: string;
+  error?: string;
+};
 
 export function Hero() {
   const [email, setEmail] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle email submission
-    console.log("Email:", email);
+    if (!email.trim()) {
+      toast.error("Please enter your email address");
+      return;
+    }
+    setIsLoading(true);
+    try {
+      const response = await axios.post<SubscribeResponse>("/api/subscribe", {
+        email: email.trim(),
+      });
+      if (response.data.message) {
+        toast.success(response.data.message);
+        setEmail("");
+      }
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        const errorResponse = error.response?.data as
+          | SubscribeResponse
+          | undefined;
+        toast.error(
+          errorResponse?.error || "Failed to subscribe. Please try again."
+        );
+      } else {
+        toast.error("An unexpected error occurred. Please try again.");
+      }
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -24,10 +57,7 @@ export function Hero() {
             poster="/Doznaka_poster.jpg"
             className="absolute inset-0 h-full w-full object-cover"
           >
-            <source
-              src="https://kq9beukllud8zruz.public.blob.vercel-storage.com/cool_cities_optimized-PuLNpaUtm4STaZwukN4JcNIZ5XaUVf.mp4"
-              type="video/mp4"
-            />
+            <source src="/hero-video.mp4" type="video/mp4" />
           </video>
           <div className="absolute inset-0 bg-black/20"></div>
 
@@ -63,30 +93,18 @@ export function Hero() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   name="email"
+                  disabled={isLoading}
+                  required
                 />
                 <button
                   className="inline-flex h-9 items-center justify-center whitespace-nowrap rounded-xl bg-white px-4 py-5 text-sm font-bold text-gray-900 shadow transition-all duration-200 hover:scale-105 hover:bg-gray-100 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 focus-visible:outline-none focus-visible:ring-1 sm:px-6 sm:py-6 sm:text-base"
                   type="submit"
+                  disabled={isLoading}
                 >
-                  Get notified
+                  {isLoading ? "Subscribing..." : "Get notified"}
                 </button>
               </div>
             </form>
-            <div
-              className="flex justify-center"
-              style={{ opacity: 1, transition: "opacity 0.3s ease-in-out" }}
-            >
-              <a
-                href="mailto:support@surgepay.com"
-                className="inline-flex items-center justify-center rounded-xl bg-white/20 px-4 py-3 text-xs font-medium text-white hover:scale-105 hover:bg-white/30 sm:px-6 sm:py-4 sm:text-sm"
-                style={{
-                  transition:
-                    "transform 0.1s ease-in-out, background-color 0.1s ease-in-out",
-                }}
-              >
-                Contact Us
-              </a>
-            </div>
           </div>
         </div>
       </div>

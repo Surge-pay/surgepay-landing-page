@@ -2,20 +2,34 @@
 
 Send money to India. In seconds. No fees. Google rates. SurgePay is a fast, secure money transfer service that connects you to licensed partners for instant bank-to-bank transfers. Experience the simplicity of sending money globally with transparent rates and zero hidden fees.
 
-![SurgePay Screenshot](public/images/preview.png)
-
 ## Technologies Used
 
 - [Next.js](https://nextjs.org/) – React framework for building web applications
 - [Tailwind CSS](https://tailwindcss.com/) – Utility-first CSS framework
-- [shadcn/ui](https://ui.shadcn.com/) – Re-usable components built with Radix UI and Tailwind CSS
 - [Framer Motion](https://www.framer.com/motion/) – Animation library for React
 - [ESLint](https://eslint.org/) – Linting utility for JavaScript and TypeScript
 - [TypeScript](https://www.typescriptlang.org/) – Typed superset of JavaScript
+- [Mailchimp](https://mailchimp.com/) – Email marketing platform for newsletter subscriptions
+- [Axios](https://axios-http.com/) – HTTP client for API requests
+- [Sonner](https://sonner.emilkowal.ski/) – Toast notifications
 
 ## Getting Started
 
-First, run the development server:
+First, create a `.env.local` file in the root directory with the following Mailchimp environment variables:
+
+```env
+MAILCHIMP_API_KEY=your_mailchimp_api_key
+MAILCHIMP_API_SERVER=your_mailchimp_api_server
+MAILCHIMP_AUDIENCE_ID=your_mailchimp_audience_id
+```
+
+You can find these values in your Mailchimp account:
+
+- **API Key**: Account → Extras → API keys
+- **API Server**: The server prefix in your API key (e.g., `us1`, `us2`)
+- **Audience ID**: Audience → More Options → Audience Settings → Audience ID
+
+Then, run the development server:
 
 ```bash
 npm run dev
