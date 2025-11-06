@@ -12,22 +12,39 @@ Send money to India. In seconds. No fees. Google rates. SurgePay is a fast, secu
 - [Mailchimp](https://mailchimp.com/) – Email marketing platform for newsletter subscriptions
 - [Axios](https://axios-http.com/) – HTTP client for API requests
 - [Sonner](https://sonner.emilkowal.ski/) – Toast notifications
+- [Google Analytics](https://analytics.google.com/) – Web analytics service
 
 ## Getting Started
 
-First, create a `.env.local` file in the root directory with the following Mailchimp environment variables:
+First, create a `.env.local` file in the root directory with the following environment variables:
 
 ```env
+# Mailchimp Configuration
 MAILCHIMP_API_KEY=your_mailchimp_api_key
 MAILCHIMP_API_SERVER=your_mailchimp_api_server
 MAILCHIMP_AUDIENCE_ID=your_mailchimp_audience_id
+
+# Google Analytics (optional)
+NEXT_PUBLIC_GA_ID=your_google_analytics_id
 ```
+
+### Mailchimp Configuration
 
 You can find these values in your Mailchimp account:
 
 - **API Key**: Account → Extras → API keys
 - **API Server**: The server prefix in your API key (e.g., `us1`, `us2`)
 - **Audience ID**: Audience → More Options → Audience Settings → Audience ID
+
+### Google Analytics Configuration
+
+To set up Google Analytics:
+
+1. Go to [Google Analytics](https://analytics.google.com/) and create a new property
+2. Get your **Measurement ID** (it looks like `G-XXXXXXXXXX`)
+3. Add it to your `.env.local` file as `NEXT_PUBLIC_GA_ID`
+
+**Note**: Google Analytics is optional. If you don't provide `NEXT_PUBLIC_GA_ID`, the analytics component won't be loaded.
 
 Then, run the development server:
 
