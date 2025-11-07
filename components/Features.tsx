@@ -1,23 +1,23 @@
 "use client";
 
-import { ImageWithFallback } from "./ImageWithFallback";
+import Image from "next/image";
 
 const features = [
   {
     title: "Instant arrival",
     description: "Money lands in the recipient bank in seconds. No fees.",
-    image: "/usecase1.avif",
+    icon: "/icon1.webp",
   },
   {
     title: "Fair FX",
     description: "Mid market rate. No hidden charges. See what arrives.",
-    image: "/usecase2.avif",
+    icon: "/icon2.webp",
   },
   {
     title: "Simple flow",
     description:
       "Add recipient bank details, enter amount, review, send. That is it.",
-    image: "/usecase3.avif",
+    icon: "/icon3.webp",
   },
 ];
 
@@ -35,21 +35,25 @@ export function Features() {
         {/* Feature Cards */}
         <div className="grid grid-cols-[repeat(auto-fit,minmax(14rem,1fr))] items-stretch gap-6 sm:gap-8">
           {features.map((feature, index) => (
-            <div key={index} className="flex flex-col items-center">
-              <div className="group relative mb-4 flex h-[250px] w-full flex-col overflow-hidden rounded-xl bg-white p-2 shadow-md ring-1 ring-gray-200 transition-all duration-300 hover:shadow-lg sm:mb-6 sm:h-[400px] sm:w-80 sm:p-3 lg:h-[400px] lg:w-80 lg:p-4">
-                <ImageWithFallback
-                  src={feature.image}
-                  alt={`${feature.title} use case`}
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              </div>
-              <div className="flex w-full flex-col justify-center text-center sm:w-80">
-                <h3 className="mb-2 h-14 text-xl text-center font-medium text-gray-900 sm:mb-2 sm:h-16 sm:text-2xl md:text-2xl">
-                  {feature.title}
-                </h3>
-                <p className="h-20 text-center text-sm leading-relaxed text-gray-400 sm:h-24 sm:text-base">
-                  {feature.description}
-                </p>
+            <div key={index} className="flex flex-col">
+              <div className="flex flex-col gap-10 bg-gray-50/80 rounded-4xl p-6 sm:p-8 max-w-xs">
+                <div className="mb-4 flex justify-center">
+                  <Image
+                    src={feature.icon}
+                    alt={`${feature.title} icon`}
+                    width={70}
+                    height={70}
+                    className="h-20 w-20 object-contain"
+                  />
+                </div>
+                <div className="flex w-full flex-col">
+                  <h3 className="mb-2 h-14 text-xl text-center font-medium text-gray-900 sm:mb-2 sm:h-16 sm:text-2xl md:text-2xl">
+                    {feature.title}
+                  </h3>
+                  <p className="h-20 text-center text-sm leading-relaxed text-gray-400 sm:h-24 sm:text-base">
+                    {feature.description}
+                  </p>
+                </div>
               </div>
             </div>
           ))}

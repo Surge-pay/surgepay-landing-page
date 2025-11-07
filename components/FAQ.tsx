@@ -61,7 +61,7 @@ export function FAQ() {
                 value={`item-${index}`}
                 className="border-none rounded-lg hover:bg-gray-50 data-[state=open]:bg-gray-50 transition-all duration-200"
               >
-                <AccordionTrigger className="text-left px-4 py-3 sm:px-6 sm:py-4 text-xl sm:text-2xl md:text-2xl font-medium hover:no-underline [&[data-state=open]>svg]:rotate-180">
+                <AccordionTrigger className="text-left px-4 py-3 sm:px-6 sm:py-4 text-xl sm:text-2xl md:text-2xl font-medium hover:no-underline [&[data-state=open]>svg]:rotate-180 cursor-pointer">
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent className="text-gray-400 px-4 pb-3 sm:px-6 sm:pb-4 text-sm sm:text-base leading-relaxed animate-in slide-in-from-top-2">
