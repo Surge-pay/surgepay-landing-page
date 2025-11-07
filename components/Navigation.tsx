@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { Logo } from "./logo";
 import { Button } from "@/components/ui/button";
 
@@ -21,9 +22,25 @@ function handleSmoothScroll(e: React.MouseEvent<HTMLAnchorElement>) {
 }
 
 export function Navigation() {
+  const [hasScrolled, setHasScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setHasScrolled(window.scrollY > 100);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <nav className="fixed left-1/2 top-6 z-50 w-full max-w-6xl -translate-x-1/2">
-      <div className="mx-6 rounded-2xl border border-border bg-background/80 backdrop-blur-md px-6 py-4 shadow-lg">
+      <div
+        className={`mx-6 rounded-2xl bg-background/80 backdrop-blur-md px-6 py-4 ${
+          hasScrolled ? "shadow-lg" : ""
+        }`}
+      >
         <div className="relative flex items-center justify-between">
           <Logo className="w-8 h-8" />
           <div className="absolute left-1/2 hidden -translate-x-1/2 md:flex items-center gap-2">
