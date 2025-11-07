@@ -3,6 +3,7 @@
 import { useState } from "react";
 import axios, { AxiosError } from "axios";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 
 type SubscribeResponse = {
   message?: string;
@@ -48,7 +49,6 @@ export function Hero() {
     <section className="flex min-h-screen items-center justify-center px-4 pt-16 sm:px-6 sm:pt-20">
       <div className="w-full max-w-6xl">
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-500/80 via-purple-600/80 to-indigo-800/80 px-6 py-12 shadow-2xl backdrop-blur-sm sm:rounded-3xl sm:px-12 sm:py-16 md:px-16 md:py-20 lg:px-24 lg:py-28 xl:px-32 xl:py-36 2xl:px-40 2xl:py-44">
-          {/* Background Video */}
           <video
             autoPlay
             loop
@@ -60,8 +60,6 @@ export function Hero() {
             <source src="/hero-video.mp4" type="video/mp4" />
           </video>
           <div className="absolute inset-0 bg-black/20"></div>
-
-          {/* Content */}
           <div className="flex flex-col items-center relative z-10 mx-auto max-w-4xl text-center">
             <h1
               className="mb-4 text-4xl font-bold leading-tight text-white sm:mb-6 sm:text-5xl md:text-6xl lg:text-7xl"
@@ -82,7 +80,7 @@ export function Hero() {
             >
               <div className="mx-auto flex max-w-md flex-row gap-3">
                 <input
-                  className="flex h-9 w-full flex-1 rounded-xl border-0 bg-white/20 px-4 py-5 text-sm text-white placeholder-white/70 shadow-sm transition-colors focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-white/50 disabled:cursor-not-allowed disabled:opacity-50 sm:px-6 sm:py-6 sm:text-base"
+                  className="flex h-12 w-full flex-1 rounded-xl border-0 bg-white/20 px-4 text-sm text-white placeholder-white/70 shadow-sm transition-colors focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-white/50 disabled:cursor-not-allowed disabled:opacity-50 sm:px-6 sm:text-base"
                   type="email"
                   placeholder="Email address"
                   style={{
@@ -96,13 +94,14 @@ export function Hero() {
                   disabled={isLoading}
                   required
                 />
-                <button
-                  className="inline-flex h-9 items-center justify-center whitespace-nowrap rounded-xl bg-white px-4 py-5 text-sm font-bold text-gray-900 shadow transition-all duration-200 hover:scale-105 hover:bg-gray-100 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 focus-visible:outline-none focus-visible:ring-1 sm:px-6 sm:py-6 sm:text-base"
+                <Button
+                  className="h-12 rounded-full"
+                  size="lg"
                   type="submit"
                   disabled={isLoading}
                 >
                   {isLoading ? "Subscribing..." : "Get notified"}
-                </button>
+                </Button>
               </div>
             </form>
           </div>

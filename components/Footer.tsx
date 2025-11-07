@@ -23,43 +23,34 @@ export function Footer() {
   return (
     <footer className="bg-white py-16">
       <div className="mx-auto max-w-6xl px-6">
-        {/* Top Section - Logo and Links */}
         <div className="flex items-center justify-between pb-8">
-          {/* Logo */}
           <Logo className="w-8 h-8" />
-
-          {/* Links */}
-          <div className="flex items-center space-x-12">
+          <div className="flex items-center gap-2">
             <a
               href="#terms"
               onClick={handleSmoothScroll}
-              className="text-sm font-bold text-gray-900 hover:text-gray-700"
+              className="rounded-full px-4 py-2 text-sm font-bold text-gray-900 hover:bg-gray-50 hover:text-gray-700 transition-colors"
             >
               Terms of Service
             </a>
             <a
               href="#privacy"
               onClick={handleSmoothScroll}
-              className="text-sm font-bold text-gray-900 hover:text-gray-700"
+              className="rounded-full px-4 py-2 text-sm font-bold text-gray-900 hover:bg-gray-50 hover:text-gray-700 transition-colors"
             >
               Privacy Policy
             </a>
             <a
               href="mailto:support@surgepay.com"
-              className="text-sm font-bold text-gray-900 hover:text-gray-700"
+              className="rounded-full px-4 py-2 text-sm font-bold text-gray-900 hover:bg-gray-50 hover:text-gray-700 transition-colors"
             >
               support@surgepay.com
             </a>
           </div>
         </div>
-
-        {/* Divider */}
         <div className="border-t border-gray-200"></div>
-
-        {/* Content Grid */}
         <div className="mt-12">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-            {/* Disclaimer */}
             <div className="flex flex-col space-y-6">
               <h3 className="text-sm font-medium text-gray-600">Disclaimer</h3>
               <p className="text-xs leading-relaxed text-gray-500">
@@ -72,8 +63,6 @@ export function Footer() {
                 older. Your bank may charge its own fees.
               </p>
             </div>
-
-            {/* All rights reserved */}
             <div className="flex flex-col space-y-6">
               <p className="text-sm font-medium text-gray-600">
                 All rights reserved

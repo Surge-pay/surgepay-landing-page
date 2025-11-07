@@ -6,6 +6,5 @@ type GoogleAnalyticsProps = {
 
 export function Analytics({ gaId }: GoogleAnalyticsProps) {
   if (!gaId) return null;
-
   return <GoogleAnalytics gaId={gaId} />;
 }

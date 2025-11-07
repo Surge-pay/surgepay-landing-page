@@ -48,7 +48,6 @@ export function FAQ() {
             Frequently asked questions
           </h2>
         </div>
-
         <div className="space-y-4 sm:space-y-6 lg:space-y-8">
           <Accordion
             type="single"

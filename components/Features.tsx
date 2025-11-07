@@ -25,14 +25,11 @@ export function Features() {
   return (
     <section id="features" className="bg-white py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        {/* Section Header */}
         <div className="mb-8 flex flex-col items-center gap-3 text-center sm:mb-12 sm:gap-4">
           <h2 className="text-2xl font-medium text-gray-900 sm:text-3xl lg:text-4xl">
             The fastest way to send money
           </h2>
         </div>
-
-        {/* Feature Cards */}
         <div className="grid grid-cols-[repeat(auto-fit,minmax(14rem,1fr))] items-stretch gap-6 sm:gap-8">
           {features.map((feature, index) => (
             <div key={index} className="flex flex-col">
