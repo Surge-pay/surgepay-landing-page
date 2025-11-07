@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import axios, { AxiosError } from "axios";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,25 @@ type SubscribeResponse = {
 export function Hero() {
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [isVisible, setIsVisible] = useState({
+    title: false,
+    description: false,
+    form: false,
+  });
+
+  useEffect(() => {
+    setIsVisible({ title: true, description: false, form: false });
+    const timer1 = setTimeout(() => {
+      setIsVisible((prev) => ({ ...prev, description: true }));
+    }, 50);
+    const timer2 = setTimeout(() => {
+      setIsVisible((prev) => ({ ...prev, form: true }));
+    }, 100);
+    return () => {
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+    };
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -46,37 +65,58 @@ export function Hero() {
   };
 
   return (
-    <section className="flex min-h-screen items-center justify-center px-4 pt-16 sm:px-6 sm:pt-20">
+    <section className="flex min-h-screen items-center justify-center px-4 pt-24 sm:px-6 sm:pt-32">
       <div className="w-full max-w-6xl">
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-500/80 via-purple-600/80 to-indigo-800/80 px-6 py-12 shadow-2xl backdrop-blur-sm sm:rounded-3xl sm:px-12 sm:py-16 md:px-16 md:py-20 lg:px-24 lg:py-28 xl:px-32 xl:py-36 2xl:px-40 2xl:py-44">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-gray-100/80 via-gray-200/80 to-gray-300/80 px-6 py-16 shadow-2xl backdrop-blur-sm sm:rounded-3xl sm:px-12 sm:py-24 md:px-16 md:py-32 lg:px-24 lg:py-40 xl:px-32 xl:py-48 2xl:px-40 2xl:py-56">
           <video
             autoPlay
             loop
             muted
             playsInline
-            poster="/Doznaka_poster.jpg"
+            preload="metadata"
+            poster="/poster.png"
             className="absolute inset-0 h-full w-full object-cover"
+            aria-label="Background video showing city street scene"
           >
             <source src="/hero-video.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
           </video>
           <div className="absolute inset-0 bg-black/20"></div>
           <div className="flex flex-col items-center relative z-10 mx-auto max-w-4xl text-center">
             <h1
               className="mb-4 text-4xl font-bold leading-tight text-white sm:mb-6 sm:text-5xl md:text-6xl lg:text-7xl"
-              style={{ opacity: 1, transition: "opacity 0.3s ease-in-out" }}
+              style={{
+                opacity: isVisible.title ? 1 : 0,
+                transform: isVisible.title
+                  ? "translateY(0)"
+                  : "translateY(20px)",
+                transition: "opacity 0.3s ease-out, transform 0.3s ease-out",
+              }}
             >
               Send money to India
             </h1>
             <p
               className="mb-8 text-lg leading-relaxed text-white/90 sm:mb-12 sm:text-xl md:text-2xl lg:text-3xl"
-              style={{ opacity: 1, transition: "opacity 0.3s ease-in-out" }}
+              style={{
+                opacity: isVisible.description ? 1 : 0,
+                transform: isVisible.description
+                  ? "translateY(0)"
+                  : "translateY(20px)",
+                transition: "opacity 0.3s ease-out, transform 0.3s ease-out",
+              }}
             >
               In seconds. No fees. Google rates.
             </p>
             <form
               className="mb-6"
               onSubmit={handleSubmit}
-              style={{ opacity: 1, transition: "opacity 0.3s ease-in-out" }}
+              style={{
+                opacity: isVisible.form ? 1 : 0,
+                transform: isVisible.form
+                  ? "translateY(0)"
+                  : "translateY(20px)",
+                transition: "opacity 0.3s ease-out, transform 0.3s ease-out",
+              }}
             >
               <div className="mx-auto flex max-w-md flex-row gap-3">
                 <input

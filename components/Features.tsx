@@ -30,17 +30,20 @@ export function Features() {
             The fastest way to send money
           </h2>
         </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(14rem,1fr))] items-stretch gap-6 sm:gap-8">
+        <div className="flex flex-col gap-6 sm:gap-22 lg:grid lg:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))] lg:items-stretch">
           {features.map((feature, index) => (
-            <div key={index} className="flex flex-col">
-              <div className="flex flex-col gap-10 bg-gray-50/80 rounded-4xl p-6 sm:p-8 max-w-xs">
+            <div
+              key={index}
+              className="flex flex-1 flex-col sm:w-full lg:flex-none"
+            >
+              <div className="flex flex-col gap-10 bg-gray-50/80 rounded-4xl p-6 sm:p-8 w-full">
                 <div className="mb-4 flex justify-center">
                   <Image
                     src={feature.icon}
                     alt={`${feature.title} icon`}
-                    width={70}
-                    height={70}
-                    className="h-20 w-20 object-contain"
+                    width={100}
+                    height={100}
+                    className="h-24 w-24 object-contain"
                   />
                 </div>
                 <div className="flex w-full flex-col">

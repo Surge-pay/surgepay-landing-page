@@ -23,28 +23,28 @@ export function Footer() {
   return (
     <footer className="bg-white py-16">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="flex items-center justify-between pb-8">
+        <div className="flex flex-col gap-4 pb-8 sm:flex-row sm:items-center sm:justify-between">
           <Logo className="w-8 h-8" />
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <a
               href="#terms"
               onClick={handleSmoothScroll}
-              className="rounded-full px-4 py-2 text-sm font-bold text-gray-900 hover:bg-gray-50 hover:text-gray-700 transition-colors"
+              className="rounded-full px-3 py-2 text-xs font-bold text-gray-900 hover:bg-gray-50 hover:text-gray-700 transition-colors sm:px-4 sm:text-sm"
             >
               Terms of Service
             </a>
             <a
               href="#privacy"
               onClick={handleSmoothScroll}
-              className="rounded-full px-4 py-2 text-sm font-bold text-gray-900 hover:bg-gray-50 hover:text-gray-700 transition-colors"
+              className="rounded-full px-3 py-2 text-xs font-bold text-gray-900 hover:bg-gray-50 hover:text-gray-700 transition-colors sm:px-4 sm:text-sm"
             >
               Privacy Policy
             </a>
             <a
-              href="mailto:support@surgepay.com"
-              className="rounded-full px-4 py-2 text-sm font-bold text-gray-900 hover:bg-gray-50 hover:text-gray-700 transition-colors"
+              href="mailto:deep@surgepay.xyz "
+              className="rounded-full px-3 py-2 text-xs font-bold text-gray-900 hover:bg-gray-50 hover:text-gray-700 transition-colors sm:px-4 sm:text-sm"
             >
-              support@surgepay.com
+              deep@surgepay.xyz
             </a>
           </div>
         </div>

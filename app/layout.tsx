@@ -5,26 +5,27 @@ import { Analytics } from "@/components/analytics";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.surgepay.xyz";
+const siteTitle =
+  process.env.NEXT_PUBLIC_SITE_TITLE ||
+  "SurgePay - Send Money to India in Seconds | No Fees, Google Rates";
+const siteDescription =
+  process.env.NEXT_PUBLIC_SITE_DESCRIPTION ||
+  "Send money to India in seconds. No fees. Google rates. SurgePay is a fast, secure money transfer service that connects you to licensed partners for instant bank-to-bank transfers.";
+const siteKeywords =
+  process.env.NEXT_PUBLIC_SITE_KEYWORDS ||
+  "money transfer,send money to India,remittance,international money transfer,India remittance,bank transfer,instant money transfer,no fees money transfer,SurgePay";
+const titleTemplate = process.env.NEXT_PUBLIC_TITLE_TEMPLATE || "%s | SurgePay";
+
+const keywordsArray = siteKeywords.split(",").map((keyword) => keyword.trim());
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default:
-      "SurgePay - Send Money to India in Seconds | No Fees, Google Rates",
-    template: "%s | SurgePay",
+    default: siteTitle,
+    template: titleTemplate,
   },
-  description:
-    "Send money to India in seconds. No fees. Google rates. SurgePay is a fast, secure money transfer service that connects you to licensed partners for instant bank-to-bank transfers.",
-  keywords: [
-    "money transfer",
-    "send money to India",
-    "remittance",
-    "international money transfer",
-    "India remittance",
-    "bank transfer",
-    "instant money transfer",
-    "no fees money transfer",
-    "SurgePay",
-  ],
+  description: siteDescription,
+  keywords: keywordsArray,
   authors: [{ name: "SurgePay" }],
   creator: "SurgePay",
   publisher: "SurgePay",
@@ -33,9 +34,8 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "SurgePay",
-    title: "SurgePay - Send Money to India in Seconds | No Fees, Google Rates",
-    description:
-      "Send money to India in seconds. No fees. Google rates. Fast, secure money transfer service with instant bank-to-bank transfers.",
+    title: siteTitle,
+    description: siteDescription,
     images: [
       {
         url: `${siteUrl}/og-image.png`,
@@ -47,9 +47,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SurgePay - Send Money to India in Seconds | No Fees, Google Rates",
-    description:
-      "Send money to India in seconds. No fees. Google rates. Fast, secure money transfer service.",
+    title: siteTitle,
+    description: siteDescription,
     images: [`${siteUrl}/og-image.png`],
     creator: "@surgepay",
   },
