@@ -3,6 +3,7 @@ import { Hero } from "@/components/Hero";
 import { Features } from "@/components/Features";
 import { ValueProposition } from "@/components/ValueProposition";
 import { FAQ } from "@/components/FAQ";
+import { BackedBy } from "@/components/BackedBy";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
@@ -10,6 +11,7 @@ export default function Home() {
     <main className="min-h-screen bg-white">
       <Navigation />
       <Hero />
+      <BackedBy />
       <Features />
       <ValueProposition />
       <FAQ />
