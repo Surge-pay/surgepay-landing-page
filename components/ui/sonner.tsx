@@ -19,9 +19,9 @@ const Toaster = ({ ...props }: ToasterProps) => {
         className="toaster group"
         style={
           {
-            "--normal-bg": "var(--popover)",
-            "--normal-text": "var(--popover-foreground)",
-            "--normal-border": "var(--border)",
+            "--normal-bg": "#ffffff",
+            "--normal-text": "#000000",
+            "--normal-border": "#e5e7eb",
           } as React.CSSProperties
         }
         {...props}
@@ -35,9 +35,9 @@ const Toaster = ({ ...props }: ToasterProps) => {
       className="toaster group"
       style={
         {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
+          "--normal-bg": "#ffffff",
+          "--normal-text": "#000000",
+          "--normal-border": "#e5e7eb",
         } as React.CSSProperties
       }
       {...props}

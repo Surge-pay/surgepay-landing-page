@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import axios, { AxiosError } from "axios";
+import axios from "axios";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 
@@ -10,9 +10,15 @@ type SubscribeResponse = {
   error?: string;
 };
 
+type Coordinates = {
+  latitude: number;
+  longitude: number;
+};
+
 export function Hero() {
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [coordinates, setCoordinates] = useState<Coordinates | null>(null);
   const [isVisible, setIsVisible] = useState({
     title: false,
     description: false,
@@ -27,6 +33,20 @@ export function Hero() {
     const timer2 = setTimeout(() => {
       setIsVisible((prev) => ({ ...prev, form: true }));
     }, 100);
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          setCoordinates({
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+          });
+        },
+        () => {
+          setCoordinates(null);
+        },
+        { timeout: 5000, enableHighAccuracy: false }
+      );
+    }
     return () => {
       clearTimeout(timer1);
       clearTimeout(timer2);
@@ -43,6 +63,7 @@ export function Hero() {
     try {
       const response = await axios.post<SubscribeResponse>("/api/subscribe", {
         email: email.trim(),
+        coordinates: coordinates || undefined,
       });
       if (response.data.message) {
         toast.success(response.data.message);
