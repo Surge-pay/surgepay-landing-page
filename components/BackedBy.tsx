@@ -29,7 +29,6 @@ const backers: Backer[] = [
 const angles: Angel[] = [
   { name: "Leslie Tam" },
   { name: "Kyle Wang" },
-  { name: "Matthias Haffner" },
   { name: "Stephan Wong" },
 ];
 
