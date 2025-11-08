@@ -22,7 +22,20 @@ type MailchimpErrorResponse = {
   }>;
 };
 
-type ReverseGeocodeResponse = {
+type NominatimResponse = {
+  address?: {
+    city?: string;
+    town?: string;
+    village?: string;
+    state?: string;
+    country?: string;
+    postcode?: string;
+    country_code?: string;
+  };
+  display_name?: string;
+};
+
+type BigDataCloudResponse = {
   city?: string;
   countryName?: string;
   principalSubdivision?: string;
@@ -36,12 +49,36 @@ type LocationData = {
   zip?: string;
 };
 
-async function getLocationFromCoordinates(
+async function getZipFromNominatim(
+  latitude: number,
+  longitude: number
+): Promise<string | null> {
+  try {
+    const response = await axios.get<NominatimResponse>(
+      `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&addressdetails=1`,
+      {
+        timeout: 3000,
+        headers: {
+          "User-Agent": "SurgePay-Landing-Page/1.0",
+        },
+      }
+    );
+    const address = response.data.address;
+    if (address?.postcode) {
+      return address.postcode;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+async function getLocationFromBigDataCloud(
   latitude: number,
   longitude: number
 ): Promise<LocationData | null> {
   try {
-    const response = await axios.get<ReverseGeocodeResponse>(
+    const response = await axios.get<BigDataCloudResponse>(
       `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`,
       { timeout: 3000 }
     );
@@ -57,6 +94,23 @@ async function getLocationFromCoordinates(
   } catch {
     return null;
   }
+}
+
+async function getLocationFromCoordinates(
+  latitude: number,
+  longitude: number
+): Promise<LocationData | null> {
+  const [bigDataCloudResult, zipFromNominatim] = await Promise.all([
+    getLocationFromBigDataCloud(latitude, longitude),
+    getZipFromNominatim(latitude, longitude),
+  ]);
+  if (bigDataCloudResult) {
+    return {
+      ...bigDataCloudResult,
+      zip: zipFromNominatim || bigDataCloudResult.zip || undefined,
+    };
+  }
+  return null;
 }
 
 export async function POST(req: Request): Promise<Response> {
