@@ -78,7 +78,7 @@ export function ValueProposition() {
             />
             <div className="absolute inset-0 z-10 flex items-center justify-center p-4 sm:items-end sm:justify-end">
               <p className="text-center text-sm font-semibold text-gray-900 sm:text-right sm:text-base lg:text-base">
-                Direct to bank accounts
+                Direct to Indian bank accounts
               </p>
             </div>
           </div>

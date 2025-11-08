@@ -114,7 +114,7 @@ export function Hero() {
                 transition: "opacity 0.3s ease-out, transform 0.3s ease-out",
               }}
             >
-              Send money to South Asia
+              Send money to India
             </h1>
             <p
               className="mb-8 text-lg leading-relaxed text-white/90 sm:mb-12 sm:text-xl md:text-2xl lg:text-3xl"
