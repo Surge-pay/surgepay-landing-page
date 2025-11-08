@@ -86,9 +86,9 @@ export function Hero() {
   };
 
   return (
-    <section className="flex min-h-screen items-center justify-center sm:px-6 sm:pt-20">
+    <section className="flex min-h-screen items-center justify-center px-4 sm:px-6 sm:pt-20">
       <div className="w-full max-w-6xl">
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-gray-100/80 via-gray-200/80 to-gray-300/80 px-6 py-16 shadow-2xl backdrop-blur-sm sm:rounded-3xl sm:px-12 sm:py-24 md:px-16 md:py-32 lg:px-24 lg:py-40 xl:px-32 xl:py-48 2xl:px-40 2xl:py-56">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-gray-100/80 via-gray-200/80 to-gray-300/80 px-6 py-[6rem] shadow-2xl backdrop-blur-sm sm:rounded-3xl sm:px-12 sm:py-[7rem] md:px-16 md:py-[7.75rem] lg:px-24 lg:py-[9.75rem] xl:px-32 xl:py-[11.75rem] 2xl:px-40 2xl:py-[13.75rem]">
           <video
             autoPlay
             loop
