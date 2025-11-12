@@ -5,6 +5,7 @@ import { ValueProposition } from "@/components/ValueProposition";
 import { FAQ } from "@/components/FAQ";
 import { BackedBy } from "@/components/BackedBy";
 import { Footer } from "@/components/Footer";
+import { SuccessModal } from "@/components/SuccessModal";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <ValueProposition />
       <FAQ />
       <Footer />
+      <SuccessModal />
     </main>
   );
 }
