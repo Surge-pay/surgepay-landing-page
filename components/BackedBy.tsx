@@ -15,9 +15,9 @@ type Angel = {
 
 const backers: Backer[] = [
   {
-    name: "Sui Foundation",
-    logo: "/suiLogo.svg",
-    url: "https://sui.io",
+    name: "Antler",
+    logo: "/antlerLogo.svg",
+    url: "https://www.antler.co",
   },
   {
     name: "Press Start Capital",
@@ -36,11 +36,11 @@ export function BackedBy() {
   return (
     <section className="pt-6">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-row items-center justify-center gap-6 sm:gap-8 lg:gap-12">
+        <div className="flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-8 lg:gap-12">
           <h2 className="text-lg font-medium text-gray-900 sm:text-xl lg:text-2xl">
             Backed by
           </h2>
-          <div className="flex flex-row items-center gap-6 sm:gap-8 lg:gap-12">
+          <div className="flex flex-row flex-wrap items-center gap-6 sm:gap-8 lg:gap-12">
             {backers.map((backer) => (
               <a
                 key={backer.name}
@@ -53,9 +53,9 @@ export function BackedBy() {
                 <Image
                   src={backer.logo}
                   alt={backer.name}
-                  width={120}
-                  height={60}
-                  className="h-auto w-auto max-h-8 object-contain sm:max-h-12"
+                  width={100}
+                  height={50}
+                  className="h-auto w-auto max-h-6 object-contain sm:max-h-8"
                 />
               </a>
             ))}
