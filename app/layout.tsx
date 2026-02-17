@@ -69,6 +69,9 @@ export const metadata: Metadata = {
     apple: "/favicon.ico",
   },
   manifest: "/manifest.json",
+  other: {
+    'facebook-domain-verification': 'ovcv97nfmad4vk1t22avvd89laih7b',
+  },
 };
 
 export default function RootLayout({
